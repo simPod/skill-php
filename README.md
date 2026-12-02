@@ -4,6 +4,8 @@ AI agent skills for software development.
 
 This repository contains these skills:
 
+- `gitlab`: explicitly enable and verify squash on merge for GitLab merge
+  requests.
 - `opencode-session-db`: OpenCode V2 session lookup, rename, and native
   archive/restore through the API, with guidance for legacy transcript archives.
 - `opencode-session-id`: exact current-chat ID lookup through the V2 API.
@@ -27,6 +29,7 @@ This repository contains these skills:
 With `skills`:
 
 ```sh
+npx skills add simPod/skills --skill gitlab
 npx skills add simPod/skills --skill opencode-session-db
 npx skills add simPod/skills --skill opencode-session-id
 npx skills add simPod/skills --skill onepassword-cli
@@ -45,6 +48,7 @@ With `dotagents`:
 
 ```sh
 npx @sentry/dotagents init
+npx @sentry/dotagents add simPod/skills --name gitlab
 npx @sentry/dotagents add simPod/skills --name opencode-session-db
 npx @sentry/dotagents add simPod/skills --name opencode-session-id
 npx @sentry/dotagents add simPod/skills --name onepassword-cli

@@ -22,10 +22,20 @@ and dependency selection from the user's wording. The standard forms are:
 - `fix <dependency>[, <dependency> ...]`: fix CI for selected requests without
   approving or merging them.
 
-Keep comma-separated selectors and accept clear variations in wording, spacing,
-and word order. Resolve informal names against live Renovate requests before
-rejecting an unfamiliar form. For example, `merge types all` and
-`merge all types` both mean merge all open updates for the npm `@types/*` scope.
+Normalize clear requests to the standard forms and proceed without asking the
+user to repeat them. Accept obvious typos in the action or dependency name,
+natural wording, extra spaces, and different word order. For example,
+`mergge phpstan` means `merge phpstan`, `merge types react` can select
+`@types/react`, and `merge types all` means `merge all types` for the npm
+`@types/*` scope. Keep comma-separated selectors. If the user answers a
+clarifying question with a dependency name, use it for the action already
+requested.
+
+Resolve informal or misspelled dependency names against the live Renovate
+updates. Prefer exact package names and verified request IDs or URLs. A typo or
+shorthand must identify one clear target unless the user explicitly selects a
+family. For example, `merge tanstack` still needs clarification when Virtual and
+React Table both match.
 
 An explicit `all` with a dependency or family applies only to that selection. An
 unqualified `all` can list release notes (`see all`), but does not authorize a

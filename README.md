@@ -75,8 +75,8 @@ Run `/renovate-ship` in a GitHub or GitLab repository with authenticated `gh` or
 `glab`, respectively, and the OpenCode PR tracker installed. With no arguments,
 it only discovers and tracks open Renovate requests. Use `see all` (or
 `see all mrs`) to summarize release notes for all open Renovate requests without
-tracking. `see`, `fix`, and `merge` each accept one dependency or a
-comma-separated list, for example
-`/renovate-ship see phpunit, skills, normalize`. `fix` repairs CI without
-approving or merging. `merge` waits for CI, fixes in-scope failures, and merges
-each selected request in order.
+tracking. `see`, `fix`, and `merge` accept one dependency, a comma-separated
+list, or clear shorthand. For example, `/renovate-ship merge types all` selects
+all open `@types/*` updates. `fix` repairs CI without approving or merging.
+`merge` waits for CI, fixes in-scope failures, and merges each selected request
+in order.

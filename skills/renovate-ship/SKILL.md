@@ -9,7 +9,8 @@ description:
 
 # Renovate shipping
 
-Use the current OpenCode session and repository. Accept only these forms:
+Use the current OpenCode session and repository. Interpret the requested action
+and dependency selection from the user's wording. The standard forms are:
 
 - No arguments: discover and track open Renovate requests.
 - `see all` (alias `see all mrs`): show release notes for every open Renovate
@@ -21,12 +22,15 @@ Use the current OpenCode session and repository. Accept only these forms:
 - `fix <dependency>[, <dependency> ...]`: fix CI for selected requests without
   approving or merging them.
 
-Match the exact `see all` forms before parsing a dependency list. Split lists on
-commas and trim whitespace around each entry. Each entry must be one dependency
-selector without spaces. Reject empty entries and reserve `all` for the exact
-`see all` forms. For invalid arguments, show usage without taking action.
-Examples: `see all`, `see phpunit, skills, normalize`,
-`merge doctrine/orm, doctrine/dbal`, `fix tailwind-merge`.
+Keep comma-separated selectors and accept clear variations in wording, spacing,
+and word order. Resolve informal names against live Renovate requests before
+rejecting an unfamiliar form. For example, `merge types all` and
+`merge all types` both mean merge all open updates for the npm `@types/*` scope.
+
+An explicit `all` with a dependency or family applies only to that selection. An
+unqualified `all` can list release notes (`see all`), but does not authorize a
+project-wide merge or fix. If the action is unclear, the scope is ambiguous, or
+a list has an empty entry, ask a focused question and make no changes.
 
 ## Discover open Renovate requests
 
@@ -77,11 +81,18 @@ package namespace: `symfony` can identify `symfony/contracts` if only one open
 request matches. Accept a PR number, MR IID, or URL only after verifying it is
 an open Renovate request in the same project.
 
+When the user explicitly selects all updates in a clear family, enumerate the
+matching open requests once before acting. Match packages being updated, not
+packages merely mentioned in release notes or lockfile context. If a grouped
+request also updates packages outside the selected family, ask before including
+it in a family-wide merge or fix. Do not add new requests to that batch later.
+
 Report unmatched selectors. For an ambiguous selector, list the matching titles
 and links and ask the user to choose. For `see`, summarize the unambiguous
 matches in the same response. For `merge` and `fix`, resolve every selector
-before changing any request, branch, or tracking state; if any selector has no
-unique match, stop the batch and report why.
+before changing any request, branch, or tracking state. A selector without an
+explicit family-wide scope must resolve to one request. Stop and report why if
+any selection cannot be resolved.
 
 Deduplicate requests by canonical URL, keeping the order of first selection. If
 multiple selectors identify packages in one grouped request, combine those
